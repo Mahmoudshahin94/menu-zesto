@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "seed:db": "node --env-file=.env.local scripts/seed-zesto.mjs"
+    "seed:db": "node --env-file=.env.local scripts/seed-zesto.mjs",
+    "cups:draw": "node scripts/make-cups.mjs",
+    "cups:import": "node scripts/import-cups.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -210,7 +210,7 @@ const TEMPLATES = {
 const logoPng = sharp("public/logo.png");
 let count = 0;
 for (const it of items) {
-  if (!it.style) continue;
+  if (!it.style || it.photo) continue; // photo = real image imported by import-cups.mjs
   const key = `${it.category}_${it.order}`;
   const tpl = TEMPLATES[it.style.t];
   if (!tpl) throw new Error(`Unknown template "${it.style.t}" for ${key}`);

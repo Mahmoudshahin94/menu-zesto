@@ -43,3 +43,6 @@ next-env.d.ts
 .env*
 /*.mov
 /*.mp4
+
+# product photos to import (see CUP-PROMPTS.md)
+/cup-photos/
