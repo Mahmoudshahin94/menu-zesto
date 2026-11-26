@@ -78,20 +78,22 @@ body {
   border-bottom: 1px solid var(--color-border);
 }
 
-/* ─── Hero band ──────────────────────────────────── */
-.hero-band {
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(120% 140% at 50% 0%, #6A35E0 0%, #4F1BC2 55%, #3D129A 100%);
-  color: #fff;
+/* ─── Purple header with curved bottom edge ──────── */
+.zesto-header {
+  position: sticky;
+  overflow: hidden; /* keeps the wide curve from causing horizontal page scroll */
+  background: linear-gradient(180deg, #5A24D0 0%, #4F1BC2 60%, #4316AE 100%);
 }
-.hero-band::after {
-  content: "";
+/* The page background rises into the header as a shallow arc (like the reference) */
+.header-curve {
   position: absolute;
-  inset: auto -10% -60px -10%;
-  height: 120px;
+  left: -15%;
+  right: -15%;
+  bottom: -1px;
+  height: 18px;
   background: var(--color-bg);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
 }
 
 /* ─── Card (Zesto style: image floats above the card) ── */

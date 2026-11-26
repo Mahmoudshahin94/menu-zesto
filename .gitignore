@@ -41,3 +41,5 @@ next-env.d.ts
 /Gemini_logo.png
 /.claude
 .env*
+/*.mov
+/*.mp4

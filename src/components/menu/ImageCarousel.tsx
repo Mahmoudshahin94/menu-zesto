@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
+import { isCutout } from "./MenuItemCard";
 
 interface ImageCarouselProps {
   images: string[];
@@ -126,7 +127,9 @@ export default function ImageCarousel({
                 </div>
               ) : (
                 <>
-                  {objectFit === "contain" && (
+                  {isCutout(src) ? (
+                    <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,#FFFFFF_0%,#EFEAFB_60%,#E2D9F7_100%)]" />
+                  ) : objectFit === "contain" && (
                     <Image
                       src={src}
                       alt=""
@@ -142,7 +145,9 @@ export default function ImageCarousel({
                     alt={`${alt} ${i + 1}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className={objectFit === "contain" ? "object-contain relative z-10" : "object-cover"}
+                    className={
+                      isCutout(src) ? "object-contain relative z-10 p-4" : objectFit === "contain" ? "object-contain relative z-10" : "object-cover"
+                    }
                     unoptimized={src.startsWith("data:")}
                     onError={() =>
                       setImgErrors((prev) => {
@@ -159,8 +164,10 @@ export default function ImageCarousel({
           ))}
         </div>
 
-        {/* Gradient overlay at bottom */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+        {/* Gradient overlay at bottom (photos only; cut-outs sit on a light backdrop) */}
+        {!images.every(isCutout) && (
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+        )}
 
         {/* Arrow buttons */}
         {total > 1 && (

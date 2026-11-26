@@ -2,31 +2,18 @@
 
 import { useLanguage } from "@/context/LanguageContext";
 
+/** Text switch shown on the purple header: "English" while in Arabic, "عربي" while in English. */
 export default function LanguageToggle() {
   const { lang, setLang } = useLanguage();
+  const next = lang === "ar" ? "en" : "ar";
 
   return (
-    <div className="flex items-center gap-0.5 bg-surface-2 rounded-full p-0.5 border border-border">
-      <button
-        onClick={() => setLang("ar")}
-        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
-          lang === "ar"
-            ? "bg-primary text-white shadow-sm"
-            : "text-ink-2 hover:text-ink"
-        }`}
-      >
-        عربي
-      </button>
-      <button
-        onClick={() => setLang("en")}
-        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
-          lang === "en"
-            ? "bg-primary text-white shadow-sm"
-            : "text-ink-2 hover:text-ink"
-        }`}
-      >
-        EN
-      </button>
-    </div>
+    <button
+      onClick={() => setLang(next)}
+      className="rounded-full px-3 py-1.5 text-sm font-bold text-white transition-colors hover:bg-white/15"
+      lang={next}
+    >
+      {next === "en" ? "English" : "عربي"}
+    </button>
   );
 }

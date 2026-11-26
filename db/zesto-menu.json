@@ -53,7 +53,13 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_1.png",
+      "style": {
+        "t": "paper",
+        "top": "cream",
+        "biscuit": true,
+        "drizzle": "#C8843B"
+      }
     },
     {
       "category": "hot",
@@ -64,7 +70,11 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_2.png",
+      "style": {
+        "t": "paper",
+        "top": "choc"
+      }
     },
     {
       "category": "hot",
@@ -75,7 +85,11 @@
       "description_en": "",
       "price_small": 16,
       "price_large": 19,
-      "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_3.png",
+      "style": {
+        "t": "paper",
+        "top": "lid"
+      }
     },
     {
       "category": "hot",
@@ -86,7 +100,13 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_4.png",
+      "style": {
+        "t": "paper",
+        "top": "cream",
+        "drizzle": "#3B1F12",
+        "sprinkle": "#5A3118"
+      }
     },
     {
       "category": "hot",
@@ -97,7 +117,12 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_5.png",
+      "style": {
+        "t": "paper",
+        "top": "cream",
+        "sprinkle": "#7DB244"
+      }
     },
     {
       "category": "hot",
@@ -108,7 +133,13 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1497636577773-f1231844b336?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_6.png",
+      "style": {
+        "t": "paper",
+        "top": "cream",
+        "drizzle": "#C8843B",
+        "sprinkle": "#B8733A"
+      }
     },
     {
       "category": "hot",
@@ -119,7 +150,13 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_7.png",
+      "style": {
+        "t": "paper",
+        "top": "cream",
+        "drizzle": "#C8843B",
+        "crumbs": "#A86A35"
+      }
     },
     {
       "category": "hot",
@@ -130,7 +167,13 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_8.png",
+      "style": {
+        "t": "paper",
+        "top": "cream",
+        "drizzle": "#C2185B",
+        "sprinkle": "#E91E63"
+      }
     },
     {
       "category": "hot",
@@ -141,7 +184,11 @@
       "description_en": "",
       "price_small": 12,
       "price_large": 15,
-      "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_9.png",
+      "style": {
+        "t": "paper",
+        "top": "foam"
+      }
     },
     {
       "category": "hot",
@@ -152,7 +199,12 @@
       "description_en": "",
       "price_small": 14,
       "price_large": 17,
-      "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/hot_10.png",
+      "style": {
+        "t": "paper",
+        "top": "foam",
+        "surface": "#B98A5C"
+      }
     },
     {
       "category": "espresso",
@@ -163,7 +215,10 @@
       "description_en": "Espresso",
       "price_small": 8,
       "price_large": 10,
-      "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/espresso_1.png",
+      "style": {
+        "t": "espresso"
+      }
     },
     {
       "category": "espresso",
@@ -174,7 +229,10 @@
       "description_en": "Espresso",
       "price_small": 8,
       "price_large": 10,
-      "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/espresso_2.png",
+      "style": {
+        "t": "espresso"
+      }
     },
     {
       "category": "espresso",
@@ -185,7 +243,11 @@
       "description_en": "Americano",
       "price_small": 10,
       "price_large": 12,
-      "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/espresso_3.png",
+      "style": {
+        "t": "paper",
+        "top": "lid"
+      }
     },
     {
       "category": "espresso",
@@ -196,7 +258,11 @@
       "description_en": "Americano",
       "price_small": 10,
       "price_large": 12,
-      "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/espresso_4.png",
+      "style": {
+        "t": "paper",
+        "top": "lid"
+      }
     },
     {
       "category": "espresso",
@@ -207,7 +273,10 @@
       "description_en": "",
       "price_small": 8,
       "price_large": 10,
-      "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/espresso_5.png",
+      "style": {
+        "t": "espresso"
+      }
     },
     {
       "category": "espresso",
@@ -218,7 +287,10 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 12,
-      "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/espresso_6.png",
+      "style": {
+        "t": "espresso"
+      }
     },
     {
       "category": "iced",
@@ -229,7 +301,15 @@
       "description_en": "",
       "price_small": 14,
       "price_large": 17,
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/iced_1.png",
+      "style": {
+        "t": "iced",
+        "layers": [
+          "#F3E6D6",
+          "#C9A07A",
+          "#6B3F22"
+        ]
+      }
     },
     {
       "category": "iced",
@@ -240,7 +320,15 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/iced_2.png",
+      "style": {
+        "t": "iced",
+        "layers": [
+          "#F4E4CC",
+          "#D2A67A",
+          "#7A4A2A"
+        ]
+      }
     },
     {
       "category": "iced",
@@ -251,7 +339,15 @@
       "description_en": "",
       "price_small": 16,
       "price_large": 19,
-      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/iced_3.png",
+      "style": {
+        "t": "iced",
+        "layers": [
+          "#F5E8D8",
+          "#D9A86E",
+          "#8A5A30"
+        ]
+      }
     },
     {
       "category": "iced",
@@ -262,7 +358,16 @@
       "description_en": "",
       "price_small": 16,
       "price_large": 19,
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/iced_4.png",
+      "style": {
+        "t": "iced",
+        "layers": [
+          "#E6F0D4",
+          "#B9D38F",
+          "#7A4A2A"
+        ],
+        "straw": "#7DB244"
+      }
     },
     {
       "category": "iced",
@@ -273,7 +378,15 @@
       "description_en": "",
       "price_small": 13,
       "price_large": 16,
-      "image": "https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/iced_5.png",
+      "style": {
+        "t": "iced",
+        "layers": [
+          "#5A3420",
+          "#2E180C"
+        ],
+        "straw": "#1C1230"
+      }
     },
     {
       "category": "frappe",
@@ -284,7 +397,15 @@
       "description_en": "",
       "price_small": 17,
       "price_large": 20,
-      "image": "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/frappe_1.png",
+      "style": {
+        "t": "frappe",
+        "layers": [
+          "#E9CFA9",
+          "#C9925A"
+        ],
+        "drizzle": "#C8843B"
+      }
     },
     {
       "category": "frappe",
@@ -295,7 +416,15 @@
       "description_en": "",
       "price_small": 17,
       "price_large": 20,
-      "image": "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/frappe_2.png",
+      "style": {
+        "t": "frappe",
+        "layers": [
+          "#B88A66",
+          "#6B3F22"
+        ],
+        "drizzle": "#3B1F12"
+      }
     },
     {
       "category": "frappe",
@@ -306,7 +435,16 @@
       "description_en": "",
       "price_small": 18,
       "price_large": 21,
-      "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/frappe_3.png",
+      "style": {
+        "t": "frappe",
+        "layers": [
+          "#E8E2DA",
+          "#BDB3A8"
+        ],
+        "drizzle": "#3B1F12",
+        "crumbs": "#2A1A12"
+      }
     },
     {
       "category": "frappe",
@@ -317,7 +455,16 @@
       "description_en": "",
       "price_small": 18,
       "price_large": 21,
-      "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/frappe_4.png",
+      "style": {
+        "t": "frappe",
+        "layers": [
+          "#E9D2B4",
+          "#C89766"
+        ],
+        "drizzle": "#C8843B",
+        "biscuit": true
+      }
     },
     {
       "category": "fresh",
@@ -328,7 +475,15 @@
       "description_en": "",
       "price_small": 12,
       "price_large": 15,
-      "image": "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/fresh_1.png",
+      "style": {
+        "t": "refresher",
+        "layers": [
+          "#F6F2B8",
+          "#E3E07A"
+        ],
+        "straw": "#3FA34D"
+      }
     },
     {
       "category": "fresh",
@@ -339,7 +494,15 @@
       "description_en": "",
       "price_small": 13,
       "price_large": 16,
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/fresh_2.png",
+      "style": {
+        "t": "refresher",
+        "layers": [
+          "#FFC15A",
+          "#F7931E"
+        ],
+        "mint": false
+      }
     },
     {
       "category": "desserts",
@@ -350,7 +513,14 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 22,
-      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/desserts_1.png",
+      "style": {
+        "t": "cake",
+        "sponge": "#9A5B2E",
+        "filling": "#F6E7CF",
+        "frosting": "#F6EEE2",
+        "deco": "ginger"
+      }
     },
     {
       "category": "desserts",
@@ -361,7 +531,10 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 15,
-      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/desserts_2.png",
+      "style": {
+        "t": "datecake"
+      }
     },
     {
       "category": "desserts",
@@ -372,7 +545,11 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 20,
-      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/desserts_3.png",
+      "style": {
+        "t": "cake",
+        "deco": "choc"
+      }
     },
     {
       "category": "desserts",
@@ -383,7 +560,10 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 8,
-      "image": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/desserts_4.png",
+      "style": {
+        "t": "cookie"
+      }
     },
     {
       "category": "desserts",
@@ -394,7 +574,11 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 7,
-      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/desserts_5.png",
+      "style": {
+        "t": "donut",
+        "icing": "#E86A92"
+      }
     },
     {
       "category": "desserts",
@@ -405,7 +589,10 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 12,
-      "image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&q=85&auto=format&fit=crop"
+      "image": "/items/desserts_6.png",
+      "style": {
+        "t": "brownie"
+      }
     }
   ]
 }

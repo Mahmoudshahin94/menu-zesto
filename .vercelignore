@@ -1,1 +1,5 @@
 apps
+*.mov
+*.mp4
+/Gemini_*
+/Zesto-logo.jpeg

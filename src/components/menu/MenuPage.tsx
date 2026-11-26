@@ -6,11 +6,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useMenuData } from "@/lib/useMenuData";
 import { useLanguage } from "@/context/LanguageContext";
 import SearchBar from "./SearchBar";
-import MenuItemCard from "./MenuItemCard";
+import MenuItemCard, { primaryImage } from "./MenuItemCard";
 import LanguageToggle from "./LanguageToggle";
 import SocialLinks from "./SocialLinks";
-import StoreStatusBadge from "./StoreStatusBadge";
-import { isStoreOpen } from "@/lib/store";
 import HeroBannerCarousel from "@/components/carousel/HeroBannerCarousel";
 import type { Category, MenuItem, Banner, ItemImage } from "@/types";
 
@@ -83,7 +81,6 @@ export default function MenuPage() {
   const brandLogoSrc = setting("logo") || DEFAULT_BRAND_LOGO;
   const brandLogoRemote = /^https?:\/\//.test(brandLogoSrc);
   const carouselInterval = parseInt(setting("carousel_interval"), 10) || 5000;
-  const storeOpen = useMemo(() => isStoreOpen(data?.settings), [data?.settings]);
 
   const banners: Banner[] = useMemo(() => (data?.banners as Banner[]) ?? [], [data?.banners]);
   const hasActiveBanners = banners.some((b) => b.active);
@@ -150,9 +147,11 @@ export default function MenuPage() {
     const tab = tabRefs.current.get(activeCategory);
     const bar = navRef.current;
     if (!tab || !bar) return;
-    // Scroll only the horizontal bar (scrollIntoView would also move the page)
-    const target = tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2;
-    bar.scrollTo({ left: target, behavior: "smooth" });
+    // Scroll only the horizontal bar (scrollIntoView would also move the page).
+    // Measuring on-screen positions works the same in RTL and LTR.
+    const t = tab.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    bar.scrollBy({ left: t.left + t.width / 2 - (b.left + b.width / 2), behavior: "smooth" });
   }, [activeCategory]);
 
   const goToCategory = (id: string) => {
@@ -183,28 +182,31 @@ export default function MenuPage() {
 
   return (
     <div className="min-h-screen bg-bg" dir={isRTL ? "rtl" : "ltr"}>
-      {/* ─── Header ─── */}
-      <header ref={headerRef} className="glass-header sticky top-0 z-50">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="relative h-10 w-10 flex-shrink-0">
-              <Image src={brandLogoSrc} alt={shopName} fill sizes="40px" className="object-contain" priority unoptimized={brandLogoRemote} />
-            </div>
-            <span className="truncate text-lg font-extrabold text-primary">{shopName}</span>
-          </div>
-          <div className="flex items-center gap-1.5 flex-shrink-0">
+      {/* ─── Header: logo in the middle + category strip (purple, curved bottom) ─── */}
+      <header ref={headerRef} className="zesto-header sticky top-0 z-50 text-white">
+        <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-4">
+          <div className="flex justify-start">
             <button
               onClick={() => {
                 setShowSearch((v) => !v);
                 if (showSearch) setSearch("");
               }}
-              className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
-                showSearch ? "bg-primary text-white" : "bg-surface-2 text-ink-2 hover:text-primary border border-border"
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+                showSearch ? "bg-white text-primary" : "bg-white/15 text-white hover:bg-white/25"
               }`}
               aria-label="Search"
             >
               <SearchIcon />
             </button>
+          </div>
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="relative h-12 w-12 rounded-full ring-2 ring-white/80 shadow-lg"
+            aria-label={shopName}
+          >
+            <Image src={brandLogoSrc} alt={shopName} fill sizes="48px" className="object-contain" priority unoptimized={brandLogoRemote} />
+          </button>
+          <div className="flex justify-end">
             <LanguageToggle />
           </div>
         </div>
@@ -216,7 +218,7 @@ export default function MenuPage() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="overflow-hidden"
+              className="overflow-hidden text-ink"
             >
               <div className="mx-auto max-w-6xl px-4 pb-3">
                 <SearchBar value={search} onChange={setSearch} />
@@ -225,68 +227,61 @@ export default function MenuPage() {
           )}
         </AnimatePresence>
 
-        {/* Category bar */}
+        {/* Category strip: thumbnail + name, active one bold with a yellow bar */}
         {!searchResults && groups.length > 0 && (
-          <nav className="border-t border-border/70">
-            <div ref={navRef} className="relative mx-auto max-w-6xl overflow-x-auto scrollbar-hide">
-              <div className="flex gap-2 px-4 py-2.5 w-max">
-                {groups.map(({ category }) => {
-                  const active = category.id === activeCategory;
-                  return (
-                    <button
-                      key={category.id}
-                      ref={(el) => {
-                        if (el) tabRefs.current.set(category.id, el);
-                      }}
-                      onClick={() => goToCategory(category.id)}
-                      className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-bold transition-colors ${
-                        active ? "bg-primary text-white shadow-sm" : "bg-surface-2 text-ink-2 hover:text-primary"
+          <nav ref={navRef} className="mx-auto max-w-6xl overflow-x-auto scrollbar-hide">
+            <div className="mx-auto flex w-max gap-1 px-3 pb-7 pt-1 sm:gap-3">
+              {groups.map(({ category, items }) => {
+                const active = category.id === activeCategory;
+                const thumb = primaryImage(items[0], imagesByItem.get(items[0].id));
+                return (
+                  <button
+                    key={category.id}
+                    ref={(el) => {
+                      if (el) tabRefs.current.set(category.id, el);
+                    }}
+                    onClick={() => goToCategory(category.id)}
+                    className="group flex w-[76px] flex-shrink-0 flex-col items-center gap-1 sm:w-[88px]"
+                  >
+                    <span className="relative h-12 w-12 transition-transform group-hover:-translate-y-0.5 sm:h-14 sm:w-14">
+                      {thumb ? (
+                        <Image src={thumb} alt="" fill sizes="56px" className="object-contain drop-shadow-md" unoptimized={thumb.startsWith("data:")} />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center text-2xl">{category.icon}</span>
+                      )}
+                    </span>
+                    <span
+                      className={`line-clamp-2 text-center text-[11px] leading-tight sm:text-xs ${
+                        active ? "font-extrabold text-white" : "font-semibold text-white/70 group-hover:text-white"
                       }`}
                     >
-                      {category.icon && <span className="me-1.5">{category.icon}</span>}
                       {catName(category)}
-                    </button>
-                  );
-                })}
-              </div>
+                    </span>
+                    <span
+                      className={`h-1 rounded-full bg-brand-latte transition-all duration-300 ${active ? "w-6 opacity-100" : "w-0 opacity-0"}`}
+                    />
+                  </button>
+                );
+              })}
             </div>
           </nav>
         )}
+        <span className="header-curve" aria-hidden />
       </header>
 
-      {/* ─── Hero ─── */}
-      {hasActiveBanners ? (
-        <section className="mx-auto max-w-6xl px-4 pt-4">
-          <HeroBannerCarousel banners={banners} interval={carouselInterval} lang={lang} isRTL={isRTL} />
-          <div className="flex flex-col items-center gap-3 pt-4">
-            <SocialLinks />
-            <StoreStatusBadge open={storeOpen} />
+      {/* ─── Page title ─── */}
+      <div className="mx-auto max-w-6xl px-4 pt-8">
+        <h1 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">{t("our_menu")}</h1>
+        {hasActiveBanners && (
+          <div className="pt-5">
+            <HeroBannerCarousel banners={banners} interval={carouselInterval} lang={lang} isRTL={isRTL} />
           </div>
-        </section>
-      ) : (
-        <section className="hero-band">
-          <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-10 text-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-              className="relative h-28 w-28 rounded-full ring-4 ring-white/25 shadow-2xl sm:h-32 sm:w-32"
-            >
-              <Image src={brandLogoSrc} alt={shopName} fill sizes="128px" className="object-contain" priority unoptimized={brandLogoRemote} />
-            </motion.div>
-            <h1 className="mt-4 text-3xl font-black tracking-tight">{t("our_menu")}</h1>
-            <p className="mt-1 text-sm font-semibold text-white/80">{t("tagline")}</p>
-            <span className="mt-3 h-1 w-12 rounded-full bg-brand-latte" />
-            <div className="mt-4 flex flex-col items-center gap-3">
-              <SocialLinks />
-              <StoreStatusBadge open={storeOpen} />
-            </div>
-          </div>
-        </section>
-      )}
+        )}
+        <SocialLinks className="pt-4 !justify-start" />
+      </div>
 
       {/* ─── Menu ─── */}
-      <main className="mx-auto max-w-6xl px-4 pb-20 pt-6">
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-4">
         {isLoading ? (
           <div className={GRID}>
             {Array.from({ length: 10 }).map((_, i) => (

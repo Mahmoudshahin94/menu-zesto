@@ -29,11 +29,11 @@ export function isCutout(url: string): boolean {
   return /\.(png|webp|svg)(\?|$)/i.test(url);
 }
 
-/** "S 15₪ - L 18₪", "22₪" or "" */
+/** "S 15₪ · L 18₪", "22₪" or "" */
 export function formatPrice(item: MenuItem, currency: string): { text: string; multi: boolean } {
   const s = item.price_small ?? 0;
   const l = item.price_large ?? 0;
-  if (s > 0 && l > 0) return { text: `S ${s}${currency} - L ${l}${currency}`, multi: true };
+  if (s > 0 && l > 0) return { text: `S ${s}${currency} · L ${l}${currency}`, multi: true };
   const single = l > 0 ? l : s;
   return { text: single > 0 ? `${single}${currency}` : "", multi: false };
 }
@@ -87,7 +87,7 @@ export default function MenuItemCard({ item, index, itemImages }: MenuItemCardPr
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -40px 0px" }}
       transition={{ duration: 0.35, delay: Math.min((index % 5) * 0.05, 0.25) }}
-      className="pt-16 h-full"
+      className="pt-20 h-full"
     >
       <Link
         href={`/m/${item.id}`}
@@ -97,16 +97,16 @@ export default function MenuItemCard({ item, index, itemImages }: MenuItemCardPr
         dir={isRTL ? "rtl" : "ltr"}
       >
         {/* Image floating above the card */}
-        <div className="-mt-16 flex h-32 items-end justify-center">
+        <div className="-mt-20 flex h-36 items-end justify-center">
           {hasImage ? (
             cutout ? (
-              <div className="menu-card-img relative h-32 w-32">
+              <div className="menu-card-img relative h-36 w-36">
                 <Image
                   src={imageUrl}
                   alt={name}
                   fill
-                  sizes="128px"
-                  className="object-contain drop-shadow-[0_10px_12px_rgba(26,21,35,0.18)]"
+                  sizes="144px"
+                  className="object-contain"
                   onError={() => setImgError(true)}
                   unoptimized={imageUrl.startsWith("data:")}
                 />
@@ -132,7 +132,7 @@ export default function MenuItemCard({ item, index, itemImages }: MenuItemCardPr
         </div>
 
         {/* Name + subtitle */}
-        <div className="mt-4 flex-1">
+        <div className="mt-3 flex-1">
           <h3 className="text-[15px] font-bold leading-snug text-ink line-clamp-2">{name}</h3>
           {subtitle && <p className="mt-1 text-xs text-ink-3 line-clamp-1">{subtitle}</p>}
           {!item.available && (
