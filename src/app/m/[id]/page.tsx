@@ -3,56 +3,18 @@
 import { useState, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { db } from "@/lib/db";
+import { useMenuData } from "@/lib/useMenuData";
 import { useLanguage } from "@/context/LanguageContext";
-import { useTheme } from "@/context/ThemeContext";
 import ImageCarousel from "@/components/menu/ImageCarousel";
 import type { MenuItem, Category, ItemImage } from "@/types";
 
-const WHATSAPP_ORDER_HREF = "https://wa.me/972524171936";
 
 const PLACEHOLDERS = [
-  { from: "#FFF3E8", to: "#FFD9B0", emoji: "☕" },
-  { from: "#FFF8E1", to: "#FFE082", emoji: "🍵" },
-  { from: "#FBE9E7", to: "#FFAB91", emoji: "🥤" },
-  { from: "#F3E5F5", to: "#CE93D8", emoji: "🧋" },
-  { from: "#E8F5E9", to: "#A5D6A7", emoji: "🍹" },
-  { from: "#E3F2FD", to: "#90CAF9", emoji: "🧃" },
-  { from: "#FCE4EC", to: "#F48FB1", emoji: "🍸" },
-  { from: "#E0F7FA", to: "#80DEEA", emoji: "🍰" },
+  { from: "#F4F0FD", to: "#D4C6F7", emoji: "☕" },
+  { from: "#FFF8DB", to: "#FFE680", emoji: "🧋" },
+  { from: "#EFE9FB", to: "#C5B3F3", emoji: "🍰" },
+  { from: "#F7F3FF", to: "#E0D4FA", emoji: "🥤" },
 ];
-
-function WhatsAppIcon() {
-  return (
-    <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.123 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-    </svg>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="5" />
-      <line x1="12" y1="1" x2="12" y2="3" />
-      <line x1="12" y1="21" x2="12" y2="23" />
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-      <line x1="1" y1="12" x2="3" y2="12" />
-      <line x1="21" y1="12" x2="23" y2="12" />
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-    </svg>
-  );
-}
 
 function ShareIcon() {
   return (
@@ -119,11 +81,10 @@ function SkeletonDetail() {
 export default function ItemDetailPage({ params }: { params: { id: string } }) {
   const { id } = params;
   const { lang, t, isRTL } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
   const [selectedSize, setSelectedSize] = useState<"small" | "large" | null>(null);
   const [shared, setShared] = useState(false);
 
-  const { data, isLoading } = db.useQuery({ items: {}, categories: {}, item_images: {} });
+  const { data, isLoading } = useMenuData();
 
   const handleShare = useCallback(async (itemName: string) => {
     try {
@@ -219,16 +180,6 @@ export default function ItemDetailPage({ params }: { params: { id: string } }) {
     id.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % PLACEHOLDERS.length;
   const ph = PLACEHOLDERS[phIndex];
 
-  const sizeLabel =
-    hasBothSizes && effectiveSize
-      ? ` (${effectiveSize === "small" ? t("small") : t("large")})`
-      : "";
-
-  const whatsappText = encodeURIComponent(
-    isRTL
-      ? `مرحباً، أريد طلب: ${name}${sizeLabel ? ` ${sizeLabel}` : ""}`
-      : `Hi, I'd like to order: ${name}${sizeLabel}`
-  );
 
   const InfoContent = () => (
     <motion.div
@@ -339,26 +290,6 @@ export default function ItemDetailPage({ params }: { params: { id: string } }) {
     </motion.div>
   );
 
-  const CtaButton = ({ className = "" }: { className?: string }) => (
-    item.available ? (
-      <a
-        href={`${WHATSAPP_ORDER_HREF}?text=${whatsappText}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`flex items-center justify-center gap-2.5 w-full rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] text-white font-bold text-[15px] transition-all shadow-lg shadow-green-500/20 py-4 ${className}`}
-      >
-        <WhatsAppIcon />
-        {isRTL ? "اطلب عبر واتساب" : "Order on WhatsApp"}
-      </a>
-    ) : (
-      <div
-        className={`flex items-center justify-center w-full rounded-2xl bg-surface-2 border border-border text-ink-3 font-bold text-[15px] cursor-not-allowed py-4 ${className}`}
-      >
-        {t("unavailable")}
-      </div>
-    )
-  );
-
   return (
     <div className="min-h-screen bg-bg" dir={isRTL ? "rtl" : "ltr"}>
 
@@ -404,15 +335,6 @@ export default function ItemDetailPage({ params }: { params: { id: string } }) {
               )}
             </AnimatePresence>
           </button>
-
-          {/* Theme toggle */}
-          <button
-            onClick={() => toggleTheme()}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-ink-2 hover:text-ink hover:bg-surface-2 transition-all"
-          >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
         </div>
       </nav>
 
@@ -434,13 +356,8 @@ export default function ItemDetailPage({ params }: { params: { id: string } }) {
         </div>
 
         {/* Info panel */}
-        <div className="flex-1 px-5 pt-5 pb-28 space-y-5 overflow-y-auto scrollbar-hide">
+        <div className="flex-1 px-5 pt-5 pb-10 space-y-5 overflow-y-auto scrollbar-hide">
           <InfoContent />
-        </div>
-
-        {/* Sticky bottom CTA */}
-        <div className="fixed bottom-0 inset-x-0 bg-surface border-t border-border px-5 py-3 pb-safe z-40">
-          <CtaButton />
         </div>
       </div>
 
@@ -478,16 +395,12 @@ export default function ItemDetailPage({ params }: { params: { id: string } }) {
                 <div className="flex-1 overflow-y-auto scrollbar-hide p-8">
                   <InfoContent />
                 </div>
-
-                {/* CTA pinned to bottom of right panel */}
-                <div className="p-6 border-t border-border flex-shrink-0 bg-surface">
-                  <CtaButton />
-                </div>
               </div>
             </div>
           </motion.div>
         </div>
       </div>
+
     </div>
   );
 }

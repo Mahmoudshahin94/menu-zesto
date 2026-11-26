@@ -20,7 +20,7 @@ export const authOptions: NextAuthOptions = {
           return {
             id: "1",
             name: "Admin",
-            email: "admin@menu.app",
+            email: "admin@zesto-menu.app",
           };
         }
         return null;

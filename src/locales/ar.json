@@ -1,8 +1,7 @@
 {
-  "site_name": "JudyTech",
-  "tagline": "تجربة قائمة رقمية",
-  "order_whatsapp": "للطلب والتواصي",
-  "search_placeholder": "ابحث عن مشروبات أو حلويات...",
+  "site_name": "Zesto",
+  "tagline": "قهوة طازجة بنكهة مميزة",
+  "search_placeholder": "ابحث عن مشروب أو حلوى...",
   "all_categories": "الكل",
   "available": "متاح",
   "unavailable": "غير متاح",
@@ -16,7 +15,6 @@
   "language": "اللغة",
   "english": "English",
   "arabic": "العربية",
-
   "admin_title": "لوحة التحكم",
   "admin_dashboard": "الرئيسية",
   "admin_categories": "الفئات",
@@ -32,7 +30,6 @@
   "sign_in": "دخول",
   "signing_in": "جاري الدخول...",
   "invalid_credentials": "اسم المستخدم أو كلمة المرور غير صحيحة",
-
   "add_category": "إضافة فئة",
   "edit_category": "تعديل الفئة",
   "delete_category": "حذف الفئة",
@@ -41,7 +38,6 @@
   "category_icon": "أيقونة (رمز تعبيري)",
   "category_active": "نشط",
   "category_order": "ترتيب العرض",
-
   "add_item": "إضافة عنصر",
   "edit_item": "تعديل العنصر",
   "delete_item": "حذف العنصر",
@@ -56,7 +52,6 @@
   "item_available": "متاح",
   "upload_image": "رفع صورة",
   "uploading": "جاري الرفع...",
-
   "save": "حفظ",
   "saving": "جاري الحفظ...",
   "cancel": "إلغاء",
@@ -68,28 +63,30 @@
   "order": "الترتيب",
   "name": "الاسم",
   "category": "الفئة",
-
   "settings_title": "الإعدادات",
   "logo_url": "رابط الشعار",
   "default_language": "اللغة الافتراضية",
   "save_settings": "حفظ الإعدادات",
   "settings_saved": "تم حفظ الإعدادات بنجاح",
-
   "qrcode_title": "مولّد كود QR",
   "qrcode_subtitle": "امسح للوصول إلى القائمة",
   "public_url": "رابط القائمة العام",
   "download_qr": "تنزيل كود QR",
   "copy_link": "نسخ الرابط",
   "link_copied": "تم نسخ الرابط!",
-
   "total_categories": "إجمالي الفئات",
   "total_items": "إجمالي العناصر",
   "available_items": "العناصر المتاحة",
   "out_of_stock": "غير متاح",
-
   "seed_data": "تحميل البيانات التجريبية",
   "seed_confirm": "سيتم تعبئة قاعدة البيانات ببيانات تجريبية للقائمة. هل تريد المتابعة؟",
   "seeding": "جاري التحميل...",
   "seed_success": "تم تحميل بيانات القائمة بنجاح!",
-  "seed_error": "فشل تحميل بيانات القائمة"
+  "seed_error": "فشل تحميل بيانات القائمة",
+  "back_to_menu": "القائمة",
+  "store_open": "مفتوح الآن",
+  "store_closed": "مغلق حالياً",
+  "instagram": "إنستغرام",
+  "snapchat": "سناب شات",
+  "our_menu": "قائمتنا"
 }

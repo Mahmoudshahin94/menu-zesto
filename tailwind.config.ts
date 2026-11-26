@@ -23,17 +23,19 @@ const config: Config = {
 
         // Static brand tokens (always the same)
         brand: {
-          red: "#CC0000",
-          "red-dark": "#990000",
-          espresso: "#1A0E07",
-          latte: "#C8956B",
-          cream: "#FAF7F2",
+          // Zesto palette. Token names are kept from the template so existing
+          // admin classes (bg-brand-red …) pick up the brand colours.
+          red: "#4F1BC2",        // Zesto purple (primary buttons)
+          "red-dark": "#3D129A",
+          espresso: "#1C1230",   // deep purple-black (admin sidebar / login)
+          latte: "#FFC800",      // Zesto yellow (accent)
+          cream: "#F7F6FB",
         },
       },
       fontFamily: {
-        poppins: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        poppins: ["var(--font-latin)", "system-ui", "sans-serif"],
         cairo: ["var(--font-cairo)", "Tahoma", "Arial", "sans-serif"],
-        sans: ["var(--font-poppins)", "var(--font-cairo)", "system-ui", "sans-serif"],
+        sans: ["var(--font-latin)", "var(--font-cairo)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         "4xl": "2rem",
@@ -45,9 +47,9 @@ const config: Config = {
       },
       backgroundImage: {
         "coffee-gradient":
-          "linear-gradient(135deg, #FAF0E4 0%, #F0D9C0 50%, #E8C9A8 100%)",
+          "linear-gradient(135deg, #F4F0FD 0%, #E6DDFB 50%, #D4C6F7 100%)",
         "espresso-gradient":
-          "linear-gradient(135deg, #2C1A0E 0%, #1A0E07 100%)",
+          "linear-gradient(135deg, #2A1A4A 0%, #1C1230 100%)",
       },
       animation: {
         "fade-in": "fadeIn 0.4s ease-out",

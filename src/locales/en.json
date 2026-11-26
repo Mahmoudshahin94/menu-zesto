@@ -1,8 +1,7 @@
 {
-  "site_name": "JudyTech",
-  "tagline": "Digital menu experience",
-  "order_whatsapp": "Order on WhatsApp",
-  "search_placeholder": "Search for drinks or sweets...",
+  "site_name": "Zesto",
+  "tagline": "Fresh coffee, full of zest",
+  "search_placeholder": "Search drinks or desserts...",
   "all_categories": "All",
   "available": "Available",
   "unavailable": "Out of Stock",
@@ -16,7 +15,6 @@
   "language": "Language",
   "english": "English",
   "arabic": "العربية",
-
   "admin_title": "Admin Dashboard",
   "admin_dashboard": "Dashboard",
   "admin_categories": "Categories",
@@ -32,7 +30,6 @@
   "sign_in": "Sign In",
   "signing_in": "Signing in...",
   "invalid_credentials": "Invalid username or password",
-
   "add_category": "Add Category",
   "edit_category": "Edit Category",
   "delete_category": "Delete Category",
@@ -41,7 +38,6 @@
   "category_icon": "Icon (emoji)",
   "category_active": "Active",
   "category_order": "Display Order",
-
   "add_item": "Add Item",
   "edit_item": "Edit Item",
   "delete_item": "Delete Item",
@@ -56,7 +52,6 @@
   "item_available": "Available",
   "upload_image": "Upload Image",
   "uploading": "Uploading...",
-
   "save": "Save",
   "saving": "Saving...",
   "cancel": "Cancel",
@@ -68,28 +63,30 @@
   "order": "Order",
   "name": "Name",
   "category": "Category",
-
   "settings_title": "Settings",
   "logo_url": "Logo URL",
   "default_language": "Default Language",
   "save_settings": "Save Settings",
   "settings_saved": "Settings saved successfully",
-
   "qrcode_title": "QR Code Generator",
   "qrcode_subtitle": "Scan to access the public menu",
   "public_url": "Public Menu URL",
   "download_qr": "Download QR Code",
   "copy_link": "Copy Link",
   "link_copied": "Link copied!",
-
   "total_categories": "Total Categories",
   "total_items": "Total Items",
   "available_items": "Available Items",
   "out_of_stock": "Out of Stock",
-
   "seed_data": "Load Sample Data",
   "seed_confirm": "This will populate the database with sample menu data. Continue?",
   "seeding": "Loading...",
   "seed_success": "Menu data loaded successfully!",
-  "seed_error": "Failed to load menu data"
+  "seed_error": "Failed to load menu data",
+  "back_to_menu": "Menu",
+  "store_open": "Open now",
+  "store_closed": "Closed",
+  "instagram": "Instagram",
+  "snapchat": "Snapchat",
+  "our_menu": "Our Menu"
 }

@@ -1,0 +1,411 @@
+{
+  "categories": [
+    {
+      "key": "hot",
+      "name_en": "Hot Drinks",
+      "name_ar": "مشروبات ساخنة",
+      "icon": "☕",
+      "order": 1
+    },
+    {
+      "key": "espresso",
+      "name_en": "Espresso Shots",
+      "name_ar": "قهوة اسبريسو شوت",
+      "icon": "🫘",
+      "order": 2
+    },
+    {
+      "key": "iced",
+      "name_en": "Iced Coffee",
+      "name_ar": "قهوة مثلجة",
+      "icon": "🧊",
+      "order": 3
+    },
+    {
+      "key": "frappe",
+      "name_en": "Frappe & Shakes",
+      "name_ar": "فرابيه وميلك شيك",
+      "icon": "🥤",
+      "order": 4
+    },
+    {
+      "key": "fresh",
+      "name_en": "Refreshers",
+      "name_ar": "مشروبات منعشة",
+      "icon": "🍋",
+      "order": 5
+    },
+    {
+      "key": "desserts",
+      "name_en": "Desserts",
+      "name_ar": "حلويات",
+      "icon": "🍰",
+      "order": 6
+    }
+  ],
+  "items": [
+    {
+      "category": "hot",
+      "order": 1,
+      "name_ar": "لاتيه اللوتس الساخن",
+      "name_en": "Hot Lotus Latte",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 2,
+      "name_ar": "شوكولاتة داكنة",
+      "name_en": "Dark Hot Chocolate",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 3,
+      "name_ar": "هوت شوكليت إيطالي بدون سكر",
+      "name_en": "Sugar-Free Italian Hot Chocolate",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 16,
+      "price_large": 19,
+      "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 4,
+      "name_ar": "شوكولاتة إيطالية",
+      "name_en": "Italian Hot Chocolate",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 5,
+      "name_ar": "لاتيه فستق حلبي",
+      "name_en": "Pistachio Latte",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 6,
+      "name_ar": "لاتيه جينجر بريد",
+      "name_en": "Gingerbread Latte",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1497636577773-f1231844b336?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 7,
+      "name_ar": "كراميل بالبندق",
+      "name_en": "Hazelnut Caramel",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 8,
+      "name_ar": "شوكولاتة بيضاء بالتوت البري",
+      "name_en": "White Chocolate Raspberry",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 9,
+      "name_ar": "كابتشينو",
+      "name_en": "Cappuccino",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 12,
+      "price_large": 15,
+      "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "hot",
+      "order": 10,
+      "name_ar": "سبانش لاتيه",
+      "name_en": "Spanish Latte",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 14,
+      "price_large": 17,
+      "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "espresso",
+      "order": 1,
+      "name_ar": "إسبريسو برازيلي",
+      "name_en": "Brazilian Espresso",
+      "description_ar": "إسبريسو",
+      "description_en": "Espresso",
+      "price_small": 8,
+      "price_large": 10,
+      "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "espresso",
+      "order": 2,
+      "name_ar": "إسبريسو كولومبي",
+      "name_en": "Colombian Espresso",
+      "description_ar": "إسبريسو",
+      "description_en": "Espresso",
+      "price_small": 8,
+      "price_large": 10,
+      "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "espresso",
+      "order": 3,
+      "name_ar": "أمريكانو برازيلي",
+      "name_en": "Brazilian Americano",
+      "description_ar": "أمريكانو",
+      "description_en": "Americano",
+      "price_small": 10,
+      "price_large": 12,
+      "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "espresso",
+      "order": 4,
+      "name_ar": "أمريكانو كولومبي",
+      "name_en": "Colombian Americano",
+      "description_ar": "أمريكانو",
+      "description_en": "Americano",
+      "price_small": 10,
+      "price_large": 12,
+      "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "espresso",
+      "order": 5,
+      "name_ar": "قهوة تركية",
+      "name_en": "Turkish Coffee",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 8,
+      "price_large": 10,
+      "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "espresso",
+      "order": 6,
+      "name_ar": "كورتادو",
+      "name_en": "Cortado",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 0,
+      "price_large": 12,
+      "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "iced",
+      "order": 1,
+      "name_ar": "آيس لاتيه",
+      "name_en": "Iced Latte",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 14,
+      "price_large": 17,
+      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "iced",
+      "order": 2,
+      "name_ar": "آيس سبانش لاتيه",
+      "name_en": "Iced Spanish Latte",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 15,
+      "price_large": 18,
+      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "iced",
+      "order": 3,
+      "name_ar": "آيس كراميل ماكياتو",
+      "name_en": "Iced Caramel Macchiato",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 16,
+      "price_large": 19,
+      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "iced",
+      "order": 4,
+      "name_ar": "آيس لاتيه بالفستق",
+      "name_en": "Iced Pistachio Latte",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 16,
+      "price_large": 19,
+      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "iced",
+      "order": 5,
+      "name_ar": "كولد برو",
+      "name_en": "Cold Brew",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 13,
+      "price_large": 16,
+      "image": "https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "frappe",
+      "order": 1,
+      "name_ar": "فرابيه كراميل",
+      "name_en": "Caramel Frappe",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 17,
+      "price_large": 20,
+      "image": "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "frappe",
+      "order": 2,
+      "name_ar": "فرابيه موكا",
+      "name_en": "Mocha Frappe",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 17,
+      "price_large": 20,
+      "image": "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "frappe",
+      "order": 3,
+      "name_ar": "ميلك شيك أوريو",
+      "name_en": "Oreo Milkshake",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 18,
+      "price_large": 21,
+      "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "frappe",
+      "order": 4,
+      "name_ar": "ميلك شيك لوتس",
+      "name_en": "Lotus Milkshake",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 18,
+      "price_large": 21,
+      "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "fresh",
+      "order": 1,
+      "name_ar": "ليموناضة بالنعناع",
+      "name_en": "Mint Lemonade",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 12,
+      "price_large": 15,
+      "image": "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "fresh",
+      "order": 2,
+      "name_ar": "عصير برتقال طازج",
+      "name_en": "Fresh Orange Juice",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 13,
+      "price_large": 16,
+      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "desserts",
+      "order": 1,
+      "name_ar": "كيكة جينجر بريد",
+      "name_en": "Gingerbread Cake",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 0,
+      "price_large": 22,
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "desserts",
+      "order": 2,
+      "name_ar": "كيكة التمر",
+      "name_en": "Date Cake",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 0,
+      "price_large": 15,
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "desserts",
+      "order": 3,
+      "name_ar": "كيكة الشوكولاتة",
+      "name_en": "Chocolate Cake",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 0,
+      "price_large": 20,
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "desserts",
+      "order": 4,
+      "name_ar": "كوكيز",
+      "name_en": "Cookies",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 0,
+      "price_large": 8,
+      "image": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "desserts",
+      "order": 5,
+      "name_ar": "دونات",
+      "name_en": "Donuts",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 0,
+      "price_large": 7,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=85&auto=format&fit=crop"
+    },
+    {
+      "category": "desserts",
+      "order": 6,
+      "name_ar": "براوني",
+      "name_en": "Brownie",
+      "description_ar": "",
+      "description_en": "",
+      "price_small": 0,
+      "price_large": 12,
+      "image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&q=85&auto=format&fit=crop"
+    }
+  ]
+}
