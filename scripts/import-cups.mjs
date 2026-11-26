@@ -10,6 +10,7 @@
 // Desserts always get a small Zesto badge in the corner; drinks get the logo only with --logo.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, parse } from "node:path";
 import sharp from "sharp";
@@ -18,6 +19,8 @@ const IN = "cup-photos";
 const OUT = "public/items";
 const SIZE = 600; // output canvas
 const PAD = 24; // transparent margin around the subject
+/** Tallest subject expected, as a share of its photo's height (Gemini shots run 0.6–0.87). */
+const FRAME = 0.9;
 const addLogo = process.argv.includes("--logo");
 
 if (!existsSync(IN)) {
@@ -56,7 +59,12 @@ for (const f of files) {
 
   // Fit the subject into the canvas, bottom-centred (cups stand on the card edge)
   const subject = await sharp(cut).trim({ threshold: 1 }).toBuffer({ resolveWithObject: true });
-  const scale = Math.min((SIZE - PAD * 2) / subject.info.width, (SIZE - PAD) / subject.info.height);
+  // One shared scale relative to the source photo, so a short espresso cup stays smaller than a
+  // tall frappe (photos framed alike end up in proportion). Never larger than fits the canvas.
+  const srcHeight = (await sharp(join(IN, f)).metadata()).height;
+  const shared = (SIZE - PAD) / (FRAME * srcHeight);
+  const fit = Math.min((SIZE - PAD * 2) / subject.info.width, (SIZE - PAD) / subject.info.height);
+  const scale = Math.min(shared, fit);
   const w = Math.round(subject.info.width * scale);
   const h = Math.round(subject.info.height * scale);
   const left = Math.round((SIZE - w) / 2);
@@ -74,12 +82,14 @@ for (const f of files) {
     layers.push({ input: await logo.clone().resize(d, d).png().toBuffer(), left: Math.round(cx - d / 2), top: Math.round(cy - d / 2) });
   }
 
-  await sharp({ create: { width: SIZE, height: SIZE, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  const png = await sharp({ create: { width: SIZE, height: SIZE, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite(layers)
     .png({ compressionLevel: 9 })
-    .toFile(join(OUT, `${key}.png`));
+    .toBuffer();
+  writeFileSync(join(OUT, `${key}.png`), png);
 
-  item.image = `/items/${key}.png`;
+  // Content hash in the path so browsers and the image CDN never serve a stale copy
+  item.image = `/items/${key}.png?v=${createHash("sha1").update(png).digest("hex").slice(0, 8)}`;
   item.photo = true; // keep make-cups.mjs from overwriting this one
   done++;
   console.log(`✓ ${key}  ${item.name_en}`);

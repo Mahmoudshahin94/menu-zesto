@@ -53,13 +53,14 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/hot_1.png",
+      "image": "/items/hot_1.png?v=25f34cbc",
       "style": {
         "t": "paper",
         "top": "cream",
         "biscuit": true,
         "drizzle": "#C8843B"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -70,11 +71,12 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/hot_2.png",
+      "image": "/items/hot_2.png?v=16c98961",
       "style": {
         "t": "paper",
         "top": "choc"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -85,11 +87,12 @@
       "description_en": "",
       "price_small": 16,
       "price_large": 19,
-      "image": "/items/hot_3.png",
+      "image": "/items/hot_3.png?v=16863227",
       "style": {
         "t": "paper",
         "top": "lid"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -100,13 +103,14 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/hot_4.png",
+      "image": "/items/hot_4.png?v=c9c4f2be",
       "style": {
         "t": "paper",
         "top": "cream",
         "drizzle": "#3B1F12",
         "sprinkle": "#5A3118"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -117,12 +121,13 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/hot_5.png",
+      "image": "/items/hot_5.png?v=c28e9d5a",
       "style": {
         "t": "paper",
         "top": "cream",
         "sprinkle": "#7DB244"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -133,13 +138,14 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/hot_6.png",
+      "image": "/items/hot_6.png?v=cacc209a",
       "style": {
         "t": "paper",
         "top": "cream",
         "drizzle": "#C8843B",
         "sprinkle": "#B8733A"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -150,13 +156,14 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/hot_7.png",
+      "image": "/items/hot_7.png?v=d40de37f",
       "style": {
         "t": "paper",
         "top": "cream",
         "drizzle": "#C8843B",
         "crumbs": "#A86A35"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -167,13 +174,14 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/hot_8.png",
+      "image": "/items/hot_8.png?v=445b7bfb",
       "style": {
         "t": "paper",
         "top": "cream",
         "drizzle": "#C2185B",
         "sprinkle": "#E91E63"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -184,11 +192,12 @@
       "description_en": "",
       "price_small": 12,
       "price_large": 15,
-      "image": "/items/hot_9.png",
+      "image": "/items/hot_9.png?v=77b6e54c",
       "style": {
         "t": "paper",
         "top": "foam"
-      }
+      },
+      "photo": true
     },
     {
       "category": "hot",
@@ -199,12 +208,13 @@
       "description_en": "",
       "price_small": 14,
       "price_large": 17,
-      "image": "/items/hot_10.png",
+      "image": "/items/hot_10.png?v=77b6e54c",
       "style": {
         "t": "paper",
         "top": "foam",
         "surface": "#B98A5C"
-      }
+      },
+      "photo": true
     },
     {
       "category": "espresso",
@@ -215,10 +225,11 @@
       "description_en": "Espresso",
       "price_small": 8,
       "price_large": 10,
-      "image": "/items/espresso_1.png",
+      "image": "/items/espresso_1.png?v=f0b9bfa9",
       "style": {
         "t": "espresso"
-      }
+      },
+      "photo": true
     },
     {
       "category": "espresso",
@@ -229,10 +240,11 @@
       "description_en": "Espresso",
       "price_small": 8,
       "price_large": 10,
-      "image": "/items/espresso_2.png",
+      "image": "/items/espresso_2.png?v=f0b9bfa9",
       "style": {
         "t": "espresso"
-      }
+      },
+      "photo": true
     },
     {
       "category": "espresso",
@@ -243,11 +255,12 @@
       "description_en": "Americano",
       "price_small": 10,
       "price_large": 12,
-      "image": "/items/espresso_3.png",
+      "image": "/items/espresso_3.png?v=b7fd6845",
       "style": {
         "t": "paper",
         "top": "lid"
-      }
+      },
+      "photo": true
     },
     {
       "category": "espresso",
@@ -258,11 +271,12 @@
       "description_en": "Americano",
       "price_small": 10,
       "price_large": 12,
-      "image": "/items/espresso_4.png",
+      "image": "/items/espresso_4.png?v=b7fd6845",
       "style": {
         "t": "paper",
         "top": "lid"
-      }
+      },
+      "photo": true
     },
     {
       "category": "espresso",
@@ -273,10 +287,11 @@
       "description_en": "",
       "price_small": 8,
       "price_large": 10,
-      "image": "/items/espresso_5.png",
+      "image": "/items/espresso_5.png?v=68d0fbf8",
       "style": {
         "t": "espresso"
-      }
+      },
+      "photo": true
     },
     {
       "category": "espresso",
@@ -287,10 +302,11 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 12,
-      "image": "/items/espresso_6.png",
+      "image": "/items/espresso_6.png?v=2b287b16",
       "style": {
         "t": "espresso"
-      }
+      },
+      "photo": true
     },
     {
       "category": "iced",
@@ -301,7 +317,7 @@
       "description_en": "",
       "price_small": 14,
       "price_large": 17,
-      "image": "/items/iced_1.png",
+      "image": "/items/iced_1.png?v=4b325b42",
       "style": {
         "t": "iced",
         "layers": [
@@ -309,7 +325,8 @@
           "#C9A07A",
           "#6B3F22"
         ]
-      }
+      },
+      "photo": true
     },
     {
       "category": "iced",
@@ -320,7 +337,7 @@
       "description_en": "",
       "price_small": 15,
       "price_large": 18,
-      "image": "/items/iced_2.png",
+      "image": "/items/iced_2.png?v=109b04d1",
       "style": {
         "t": "iced",
         "layers": [
@@ -328,7 +345,8 @@
           "#D2A67A",
           "#7A4A2A"
         ]
-      }
+      },
+      "photo": true
     },
     {
       "category": "iced",
@@ -339,7 +357,7 @@
       "description_en": "",
       "price_small": 16,
       "price_large": 19,
-      "image": "/items/iced_3.png",
+      "image": "/items/iced_3.png?v=4835d322",
       "style": {
         "t": "iced",
         "layers": [
@@ -347,7 +365,8 @@
           "#D9A86E",
           "#8A5A30"
         ]
-      }
+      },
+      "photo": true
     },
     {
       "category": "iced",
@@ -358,7 +377,7 @@
       "description_en": "",
       "price_small": 16,
       "price_large": 19,
-      "image": "/items/iced_4.png",
+      "image": "/items/iced_4.png?v=bdc83fe5",
       "style": {
         "t": "iced",
         "layers": [
@@ -367,7 +386,8 @@
           "#7A4A2A"
         ],
         "straw": "#7DB244"
-      }
+      },
+      "photo": true
     },
     {
       "category": "iced",
@@ -378,7 +398,7 @@
       "description_en": "",
       "price_small": 13,
       "price_large": 16,
-      "image": "/items/iced_5.png",
+      "image": "/items/iced_5.png?v=e31eb925",
       "style": {
         "t": "iced",
         "layers": [
@@ -386,7 +406,8 @@
           "#2E180C"
         ],
         "straw": "#1C1230"
-      }
+      },
+      "photo": true
     },
     {
       "category": "frappe",
@@ -397,7 +418,7 @@
       "description_en": "",
       "price_small": 17,
       "price_large": 20,
-      "image": "/items/frappe_1.png",
+      "image": "/items/frappe_1.png?v=62749d08",
       "style": {
         "t": "frappe",
         "layers": [
@@ -405,7 +426,8 @@
           "#C9925A"
         ],
         "drizzle": "#C8843B"
-      }
+      },
+      "photo": true
     },
     {
       "category": "frappe",
@@ -416,7 +438,7 @@
       "description_en": "",
       "price_small": 17,
       "price_large": 20,
-      "image": "/items/frappe_2.png",
+      "image": "/items/frappe_2.png?v=1bb9315d",
       "style": {
         "t": "frappe",
         "layers": [
@@ -424,7 +446,8 @@
           "#6B3F22"
         ],
         "drizzle": "#3B1F12"
-      }
+      },
+      "photo": true
     },
     {
       "category": "frappe",
@@ -435,7 +458,7 @@
       "description_en": "",
       "price_small": 18,
       "price_large": 21,
-      "image": "/items/frappe_3.png",
+      "image": "/items/frappe_3.png?v=35a2f029",
       "style": {
         "t": "frappe",
         "layers": [
@@ -444,7 +467,8 @@
         ],
         "drizzle": "#3B1F12",
         "crumbs": "#2A1A12"
-      }
+      },
+      "photo": true
     },
     {
       "category": "frappe",
@@ -455,7 +479,7 @@
       "description_en": "",
       "price_small": 18,
       "price_large": 21,
-      "image": "/items/frappe_4.png",
+      "image": "/items/frappe_4.png?v=8e0b6225",
       "style": {
         "t": "frappe",
         "layers": [
@@ -464,7 +488,8 @@
         ],
         "drizzle": "#C8843B",
         "biscuit": true
-      }
+      },
+      "photo": true
     },
     {
       "category": "fresh",
@@ -475,7 +500,7 @@
       "description_en": "",
       "price_small": 12,
       "price_large": 15,
-      "image": "/items/fresh_1.png",
+      "image": "/items/fresh_1.png?v=56936c93",
       "style": {
         "t": "refresher",
         "layers": [
@@ -483,7 +508,8 @@
           "#E3E07A"
         ],
         "straw": "#3FA34D"
-      }
+      },
+      "photo": true
     },
     {
       "category": "fresh",
@@ -494,7 +520,7 @@
       "description_en": "",
       "price_small": 13,
       "price_large": 16,
-      "image": "/items/fresh_2.png",
+      "image": "/items/fresh_2.png?v=ea3320cd",
       "style": {
         "t": "refresher",
         "layers": [
@@ -502,7 +528,8 @@
           "#F7931E"
         ],
         "mint": false
-      }
+      },
+      "photo": true
     },
     {
       "category": "desserts",
@@ -513,14 +540,15 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 22,
-      "image": "/items/desserts_1.png",
+      "image": "/items/desserts_1.png?v=2cdeec05",
       "style": {
         "t": "cake",
         "sponge": "#9A5B2E",
         "filling": "#F6E7CF",
         "frosting": "#F6EEE2",
         "deco": "ginger"
-      }
+      },
+      "photo": true
     },
     {
       "category": "desserts",
@@ -531,10 +559,11 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 15,
-      "image": "/items/desserts_2.png",
+      "image": "/items/desserts_2.png?v=616e7c2d",
       "style": {
         "t": "datecake"
-      }
+      },
+      "photo": true
     },
     {
       "category": "desserts",
@@ -545,7 +574,7 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 20,
-      "image": "/items/desserts_3.png",
+      "image": "/items/desserts_3.png?v=cf274ebc",
       "style": {
         "t": "cake",
         "deco": "choc"
@@ -560,7 +589,7 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 8,
-      "image": "/items/desserts_4.png",
+      "image": "/items/desserts_4.png?v=475cae84",
       "style": {
         "t": "cookie"
       }
@@ -574,7 +603,7 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 7,
-      "image": "/items/desserts_5.png",
+      "image": "/items/desserts_5.png?v=9d576f76",
       "style": {
         "t": "donut",
         "icing": "#E86A92"
@@ -589,10 +618,11 @@
       "description_en": "",
       "price_small": 0,
       "price_large": 12,
-      "image": "/items/desserts_6.png",
+      "image": "/items/desserts_6.png?v=e3c9cd45",
       "style": {
         "t": "brownie"
-      }
+      },
+      "photo": true
     }
   ]
 }

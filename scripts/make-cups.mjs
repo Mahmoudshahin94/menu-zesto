@@ -5,13 +5,18 @@
 //
 // Each item's `style` block picks a template and its colours:
 //   { "t": "paper"|"espresso"|"iced"|"frappe"|"refresher"|"cake"|"datecake"|"cookie"|"donut"|"brownie", ...options }
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import sharp from "sharp";
 
 const S = 600; // canvas size
 const OUT = "public/items";
 const PURPLE = "#4F1BC2";
-const { items } = JSON.parse(readFileSync(new URL("../db/zesto-menu.json", import.meta.url), "utf8"));
+const DB = new URL("../db/zesto-menu.json", import.meta.url);
+const db = JSON.parse(readFileSync(DB, "utf8"));
+const { items } = db;
+/** Image path with a content hash, so browsers and the image CDN never serve a stale copy. */
+const versioned = (key, buf) => `/items/${key}.png?v=${createHash("sha1").update(buf).digest("hex").slice(0, 8)}`;
 mkdirSync(OUT, { recursive: true });
 
 /* ── helpers ─────────────────────────────────────────── */
@@ -218,10 +223,13 @@ for (const it of items) {
   // white ring under the logo, then the logo itself
   const withRing = markup.replace("</svg>", `${ring(logo.x, logo.y, logo.d)}</svg>`);
   const logoBuf = await logoPng.clone().resize(logo.d, logo.d).png().toBuffer();
-  await sharp(Buffer.from(withRing))
+  const png = await sharp(Buffer.from(withRing))
     .composite([{ input: logoBuf, left: Math.round(logo.x - logo.d / 2), top: Math.round(logo.y - logo.d / 2) }])
     .png({ compressionLevel: 9 })
-    .toFile(`${OUT}/${key}.png`);
+    .toBuffer();
+  writeFileSync(`${OUT}/${key}.png`, png);
+  it.image = versioned(key, png);
   count++;
 }
-console.log(`${count} item images written to ${OUT}/`);
+writeFileSync(DB, JSON.stringify(db, null, 2) + "\n");
+console.log(`${count} item images written to ${OUT}/ (run "npm run seed:db" to load new paths)`);
