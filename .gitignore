@@ -39,3 +39,4 @@ next-env.d.ts
 /Gemini_Generated_Image_*.jpeg
 /Zesto-logo.jpeg
 /Gemini_logo.png
+/.claude

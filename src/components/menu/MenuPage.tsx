@@ -30,7 +30,7 @@ function normalizeSearch(text: string): string {
 const GRID = "grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-5";
 const DEFAULT_BRAND_LOGO = "/logo.png";
 /** Sticky header + category bar height, used as scroll offset. */
-const STICKY_OFFSET = 128;
+const FALLBACK_OFFSET = 120;
 
 function SearchIcon() {
   return (
@@ -69,6 +69,8 @@ export default function MenuPage() {
   const sectionRefs = useRef<Map<string, HTMLElement>>(new Map());
   const tabRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const scrollingTo = useRef<string | null>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   const { data, isLoading, error } = useMenuData();
 
@@ -129,10 +131,11 @@ export default function MenuPage() {
     if (searchResults) return;
     const onScroll = () => {
       if (scrollingTo.current) return;
+      const offset = headerRef.current?.offsetHeight ?? FALLBACK_OFFSET;
       let current: string | null = groups[0]?.category.id ?? null;
       for (const { category } of groups) {
         const el = sectionRefs.current.get(category.id);
-        if (el && el.getBoundingClientRect().top - STICKY_OFFSET - 24 <= 0) current = category.id;
+        if (el && el.getBoundingClientRect().top - offset - 24 <= 0) current = category.id;
       }
       setActiveCategory(current);
     };
@@ -144,7 +147,12 @@ export default function MenuPage() {
   /* Keep the active tab visible in the horizontal bar */
   useEffect(() => {
     if (!activeCategory) return;
-    tabRefs.current.get(activeCategory)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    const tab = tabRefs.current.get(activeCategory);
+    const bar = navRef.current;
+    if (!tab || !bar) return;
+    // Scroll only the horizontal bar (scrollIntoView would also move the page)
+    const target = tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2;
+    bar.scrollTo({ left: target, behavior: "smooth" });
   }, [activeCategory]);
 
   const goToCategory = (id: string) => {
@@ -154,7 +162,8 @@ export default function MenuPage() {
     const el = sectionRefs.current.get(id);
     if (!el) return;
     scrollingTo.current = id;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - STICKY_OFFSET, behavior: "smooth" });
+    const offset = (headerRef.current?.offsetHeight ?? FALLBACK_OFFSET) + 8;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
     window.setTimeout(() => (scrollingTo.current = null), 700);
   };
 
@@ -175,7 +184,7 @@ export default function MenuPage() {
   return (
     <div className="min-h-screen bg-bg" dir={isRTL ? "rtl" : "ltr"}>
       {/* ─── Header ─── */}
-      <header className="glass-header sticky top-0 z-50">
+      <header ref={headerRef} className="glass-header sticky top-0 z-50">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="relative h-10 w-10 flex-shrink-0">
@@ -219,7 +228,7 @@ export default function MenuPage() {
         {/* Category bar */}
         {!searchResults && groups.length > 0 && (
           <nav className="border-t border-border/70">
-            <div className="mx-auto max-w-6xl overflow-x-auto scrollbar-hide">
+            <div ref={navRef} className="relative mx-auto max-w-6xl overflow-x-auto scrollbar-hide">
               <div className="flex gap-2 px-4 py-2.5 w-max">
                 {groups.map(({ category }) => {
                   const active = category.id === activeCategory;
