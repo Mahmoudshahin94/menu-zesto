@@ -3,6 +3,8 @@
 Bilingual (Arabic RTL / English) QR-code coffee menu for **Zesto**.
 Built with Next.js 14 (App Router), Tailwind CSS, NextAuth, Neon Postgres and Vercel Blob.
 
+Live: https://menu-zesto.vercel.app · Print QR: [`public/zesto-menu-qr.png`](public/zesto-menu-qr.png)
+
 ## Features
 
 - Mobile-first public menu: purple hero band, sticky category bar with scroll-spy, and sections with

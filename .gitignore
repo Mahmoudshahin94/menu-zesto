@@ -40,3 +40,4 @@ next-env.d.ts
 /Zesto-logo.jpeg
 /Gemini_logo.png
 /.claude
+.env*

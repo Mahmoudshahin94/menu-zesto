@@ -16,7 +16,7 @@ const qr = await QRCode.toBuffer(url, {
   errorCorrectionLevel: "H",
   margin: 0,
   width: SIZE,
-  color: { dark: "#141714", light: "#FFFFFF" },
+  color: { dark: "#1C1230", light: "#FFFFFF" },
 });
 
 const logoSize = Math.round(SIZE * 0.22);
