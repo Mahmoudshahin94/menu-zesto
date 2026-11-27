@@ -7,6 +7,7 @@ import { useMenuData } from "@/lib/useMenuData";
 import { useLanguage } from "@/context/LanguageContext";
 import SearchBar from "./SearchBar";
 import MenuItemCard, { primaryImage } from "./MenuItemCard";
+import ItemModal from "./ItemModal";
 import LanguageToggle from "./LanguageToggle";
 import SocialLinks from "./SocialLinks";
 import HeroBannerCarousel from "@/components/carousel/HeroBannerCarousel";
@@ -69,6 +70,7 @@ export default function MenuPage() {
   const scrollingTo = useRef<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const [openItemId, setOpenItemId] = useState<string | null>(null);
 
   const { data, isLoading, error } = useMenuData();
 
@@ -165,6 +167,31 @@ export default function MenuPage() {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
     window.setTimeout(() => (scrollingTo.current = null), 700);
   };
+
+  /* ── Item popup, mirrored in the URL (?item=<id>) so Back closes it and links can be shared ── */
+  const openItem = useCallback((item: MenuItem) => {
+    setOpenItemId(item.id);
+    window.history.pushState({ item: item.id }, "", `?item=${encodeURIComponent(item.id)}`);
+  }, []);
+
+  const closeItem = useCallback(() => {
+    if (window.history.state?.item) {
+      window.history.back(); // popstate below clears the state
+    } else {
+      // Opened from a shared link: there is no menu entry to go back to, so just drop the param
+      setOpenItemId(null);
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
+  useEffect(() => {
+    const sync = () => setOpenItemId(new URLSearchParams(window.location.search).get("item"));
+    sync(); // shared link: /?item=<id>
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  const openItemData = useMemo(() => allItems.find((i) => i.id === openItemId) ?? null, [allItems, openItemId]);
 
   const catName = (c: Category) => (lang === "ar" ? c.name_ar || c.name_en : c.name_en || c.name_ar);
 
@@ -306,7 +333,7 @@ export default function MenuPage() {
             ) : (
               <div className={GRID}>
                 {searchResults.map((item, i) => (
-                  <MenuItemCard key={item.id} item={item} index={i} itemImages={imagesByItem.get(item.id)} />
+                  <MenuItemCard key={item.id} item={item} index={i} itemImages={imagesByItem.get(item.id)} onOpen={openItem} />
                 ))}
               </div>
             )}
@@ -330,7 +357,7 @@ export default function MenuPage() {
                 <SectionTitle>{catName(category)}</SectionTitle>
                 <div className={GRID}>
                   {items.map((item, i) => (
-                    <MenuItemCard key={item.id} item={item} index={i} itemImages={imagesByItem.get(item.id)} />
+                    <MenuItemCard key={item.id} item={item} index={i} itemImages={imagesByItem.get(item.id)} onOpen={openItem} />
                   ))}
                 </div>
               </section>
@@ -338,6 +365,13 @@ export default function MenuPage() {
           </div>
         )}
       </main>
+
+      <ItemModal
+        item={openItemData}
+        category={categories.find((c) => c.id === openItemData?.category_id)}
+        images={openItemData ? imagesByItem.get(openItemData.id) : undefined}
+        onClose={closeItem}
+      />
 
       {/* ─── Footer ─── */}
       <footer className="bg-brand-espresso py-8 text-center text-white">

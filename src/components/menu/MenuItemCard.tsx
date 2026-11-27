@@ -11,6 +11,8 @@ interface MenuItemCardProps {
   item: MenuItem;
   index: number;
   itemImages?: ItemImage[];
+  /** Opens the item popup; the card stays a real link for new-tab / no-JS use. */
+  onOpen?: (item: MenuItem) => void;
 }
 
 /** Primary image: primary item_image > first item_image > legacy item.image. */
@@ -69,7 +71,7 @@ function CupPlaceholder() {
   );
 }
 
-export default function MenuItemCard({ item, index, itemImages }: MenuItemCardProps) {
+export default function MenuItemCard({ item, index, itemImages, onOpen }: MenuItemCardProps) {
   const { lang, t, isRTL } = useLanguage();
   const [imgError, setImgError] = useState(false);
 
@@ -91,6 +93,12 @@ export default function MenuItemCard({ item, index, itemImages }: MenuItemCardPr
     >
       <Link
         href={`/m/${item.id}`}
+        onClick={(e) => {
+          // Plain click/tap opens the popup; ctrl/cmd/middle-click still opens the page in a new tab
+          if (!onOpen || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          onOpen(item);
+        }}
         className={`menu-card group relative flex h-full flex-col rounded-2xl border border-border bg-surface px-4 pb-4 shadow-[0_2px_10px_rgba(26,21,35,0.04)] ${
           !item.available ? "opacity-60" : ""
         }`}
